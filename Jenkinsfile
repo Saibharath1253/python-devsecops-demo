@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    tools {
+        sonarRunner 'SonarScanner'
+    }
+
     options {
         disableConcurrentBuilds()
     }
@@ -18,25 +22,19 @@ pipeline {
             }
         }
 
-       
-    stage('SAST - SonarQube') {
-        steps {
-            script {
-                def scannerHome = tool 'SonarScanner'
-    
+        stage('SAST - SonarQube') {
+            steps {
                 withSonarQubeEnv('SonarQube') {
-                    sh """
-                        ${scannerHome}/bin/sonar-scanner \
-                          -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
-                          -Dsonar.sources=. \
-                          -Dsonar.exclusions=**/__pycache__/** \
+                    sh '''
+                        sonar-scanner \\
+                          -Dsonar.projectKey=$SONAR_PROJECT_KEY \\
+                          -Dsonar.sources=. \\
+                          -Dsonar.exclusions=**/__pycache__/** \\
                           -Dsonar.sourceEncoding=UTF-8
-                    """
+                    '''
                 }
             }
         }
-    }
-
 
         stage('SonarQube Quality Gate') {
             steps {
