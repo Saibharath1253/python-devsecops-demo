@@ -18,19 +18,25 @@ pipeline {
             }
         }
 
-        stage('SAST - SonarQube') {
-            steps {
+       
+    stage('SAST - SonarQube') {
+        steps {
+            script {
+                def scannerHome = tool 'SonarScanner'
+    
                 withSonarQubeEnv('SonarQube') {
-                    sh '''
-                        sonar-scanner \\
-                          -Dsonar.projectKey=$SONAR_PROJECT_KEY \\
-                          -Dsonar.sources=. \\
-                          -Dsonar.exclusions=**/__pycache__/** \\
+                    sh """
+                        ${scannerHome}/bin/sonar-scanner \
+                          -Dsonar.projectKey=${SONAR_PROJECT_KEY} \
+                          -Dsonar.sources=. \
+                          -Dsonar.exclusions=**/__pycache__/** \
                           -Dsonar.sourceEncoding=UTF-8
-                    '''
+                    """
                 }
             }
         }
+    }
+
 
         stage('SonarQube Quality Gate') {
             steps {
