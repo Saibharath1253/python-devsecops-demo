@@ -1,9 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-    sonarScanner 'SonarScanner'
-}
     options {
         disableConcurrentBuilds()
     }
