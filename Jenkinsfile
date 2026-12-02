@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     tools {
-        SonarScanner 'SonarScanner'
+        sonarScanner 'SonarScanner'
     }
 
     options {
